@@ -13,10 +13,12 @@ class Book {
 }
 
 public class LibraryManagementSystem {
+
     static ArrayList<Book> books = new ArrayList<>();
     static Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
+
         while (true) {
             System.out.println("\n1. Add Book");
             System.out.println("2. View Books");
@@ -53,6 +55,11 @@ public class LibraryManagementSystem {
     }
 
     static void viewBooks() {
+        if (books.isEmpty()) {
+            System.out.println("No books available!");
+            return;
+        }
+
         for (Book b : books) {
             System.out.println(b.id + " " + b.name + " Issued: " + b.isIssued);
         }
